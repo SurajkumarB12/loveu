@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You Chandii ❤️</title>
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+    background-image: url("bg1.jpg");   /* your image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 5px;
+    border-radius: 25px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1px;
+}
+
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.75);
+    border-radius: 25px;
+    z-index: -1;
+}
+
+img {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid pink;
+}
+
+h1 { color: #ff3366; }
+h2 { color: #ff3366; }
+p { color: #444; }
+
+.buttons {
+    margin-top: 20px;
+    position: relative;
+    height: 120px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff3366;
+    color: white;
+}
+
+#noBtn {
+    background: #777;
+    color: white;
+    position: absolute;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 24px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Popup Glassmorphism */
+#popup {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter: blur(6px);
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+.popup-box {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,230,240,0.95));
+    border-radius: 22px;
+    padding: 18px;
+    text-align: center;
+
+    width: 380px;
+    height: 380px;   /* square */
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    animation: pop 0.6s ease;
+}
+
+/* Image */
+.popup-box img {
+    width: 220px;
+    height: 220px;
+    border-radius: 18px;
+    object-fit: cover;
+    border: 4px solid #ff5a8a;
+    margin-bottom: 10px;
+}
+
+/* Text */
+.popup-box h3 {
+    color:#ff3366;
+    font-size:20px;
+    margin: 5px 0;
+}
+
+.popup-box p {
+    color:#b3003b;
+    font-size:15px;
+    margin: 4px 0;
+}
+
+/* Button FIX */
+.popup-box button {
+    margin-top: auto;      /* pushes button to bottom */
+    padding: 10px 30px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(to right, #ff3366, #ff7eb3);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255,51,102,0.5);
+}
+
+
+@keyframes pop {
+    from { transform: scale(0.5); opacity:0; }
+    to { transform: scale(1); opacity:1; }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    top: 0;
+    font-size: 20px;
+    animation: fall 3s linear forwards;
+}
+
+/* Heart explosion */
+.blast-heart {
+    position: fixed;
+    font-size: 24px;
+    animation: blast 1.5s ease-out forwards;
+}
+
+@keyframes blast {
+    from { transform: scale(0) translateY(0); opacity:1; }
+    to { transform: scale(2) translateY(-200px); opacity:0; }
+}
+
+.click-hint {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0066ff;
+    margin-top: 8px;
+    animation: bounce 1s infinite, glow 1.5s infinite alternate;
+    text-shadow: 0 0 5px #66a3ff, 0 0 10px #66a3ff;
+}
+
+/* Glowing text */
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px #66a3ff, 0 0 10px #66a3ff;
+    }
+    to {
+        text-shadow: 0 0 10px #3399ff, 0 0 20px #3399ff;
+    }
+}
+
+
+/* Bouncing arrow */
+@keyframes bounce {
+    0%   { transform: translateX(0); }
+    50%  { transform: translateX(6px); }
+    100% { transform: translateX(0); }
+}
+
+/* Pulsing heart */
+.pulse-heart {
+    display: inline-block;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="music.m4a" type="audio/mpeg">
+</audio>
+
+<div class="card" >
+    <img src="p1.jpeg" alt="Priyanka">
+    <h1>My Dear Chandii ❤️</h1>
+    <p>
+        “My love for you grows stronger every day" ✨<br>
+
+        “I promise to stand by you in every high and low, to laugh with you in joy and hold you in sorrow. On this Valentine's Day, I ask you — Will you be my forever Valentine?” 💞💍
+    </p>
+    <h2>Will you be my Valentine? 💖</h2>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClicked()">YES 😍</button>
+        <button id="noBtn">NO 🙈</button>
+    </div>
+</div>
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * 200;
+    const y = Math.random() * 80;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// Falling hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+
+function yesClicked() {
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("yesSound").play();
+
+    // Confetti
+    for(let i=0;i<30;i++){
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.innerHTML = "🎉";
+        c.style.left = Math.random()*100 + "vw";
+        c.style.animationDuration = (Math.random()*2+2) + "s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+
+    // Heart explosion
+    for(let i=0;i<20;i++){
+        let h = document.createElement("div");
+        h.className = "blast-heart";
+        h.innerHTML = "❤️";
+        h.style.left = "50vw";
+        h.style.top = "50vh";
+        h.style.transform = `translate(${Math.random()*400-200}px, ${Math.random()*-300}px)`;
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),1500);
+    }
+}
+
+function goWhatsapp() {
+    const message = "Yes!!! I will be your Valentine ❤️😍";
+    const phone = "8908835487";
+    window.location.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+}
+
+</script>
+
+<audio id="yesSound">
+  <source src="music.m4a" type="audio/mpeg">
+</audio>
+
+<div id="popup">
+  <div class="popup-box">
+    <img src="love.jpeg" alt="Love">
+    <h3>Yayyy! Thankss Babyu ❤️😍</h3>
+    <p style="color:#b3003b; font-size:16px; font-weight:500;">
+      I want all of you💕, 
+      forever, you & me, every day!✨
+    </p>
+    <div class="click-hint">
+  Oii Chandi <span class="pulse-heart">💙</span> click here 👉
+</div>
+
+<button onclick="goWhatsapp()">OK 💖</button>
+
+</div>
+
+</body>
+</html>
